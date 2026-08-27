@@ -1,0 +1,505 @@
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f7f4ef;
+    color: #292622;
+
+    font-family: "Poppins", sans-serif;
+    font-weight: 300;
+
+    line-height: 1.9;
+}
+
+
+/* =========================
+   TYPOGRAPHY
+========================= */
+
+h1,
+h2,
+h3 {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 500;
+}
+
+p {
+    font-size: 15px;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    height: 100vh;
+    min-height: 650px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            rgba(20, 17, 15, 0.45),
+            rgba(20, 17, 15, 0.65)
+        ),
+        url("assets/foto 1.jpeg");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    max-width: 700px;
+
+    padding: 30px;
+
+    color: white;
+
+    animation: fadeUp 1.5s ease;
+}
+
+.small-title {
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    margin-bottom: 20px;
+
+    opacity: 0.85;
+}
+
+.hero h1 {
+    font-size: clamp(70px, 12vw, 130px);
+
+    line-height: 1;
+
+    margin-bottom: 25px;
+}
+
+.hero-text {
+    max-width: 500px;
+    margin: auto;
+
+    font-size: 15px;
+
+    opacity: 0.9;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+.btn {
+    display: inline-block;
+
+    margin-top: 40px;
+
+    padding: 12px 28px;
+
+    border: 1px solid rgba(255, 255, 255, 0.7);
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 13px;
+
+    letter-spacing: 1px;
+
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: white;
+    color: #292622;
+}
+
+
+/* =========================
+   GENERAL SECTION
+========================= */
+
+.section {
+    padding: 140px 25px;
+
+    opacity: 0;
+    transform: translateY(40px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+.section.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.container {
+    width: min(850px, 100%);
+    margin: auto;
+}
+
+.section h2 {
+    font-size: clamp(38px, 6vw, 62px);
+
+    line-height: 1.15;
+
+    margin-bottom: 45px;
+
+    max-width: 750px;
+}
+
+.section p {
+    max-width: 650px;
+
+    margin-bottom: 22px;
+}
+
+
+/* =========================
+   NUMBER
+========================= */
+
+.number {
+    display: block;
+
+    font-size: 12px;
+
+    letter-spacing: 3px;
+
+    opacity: 0.45;
+
+    margin-bottom: 20px;
+}
+
+
+/* =========================
+   HIGHLIGHT
+========================= */
+
+.highlight {
+    margin: 60px 0;
+
+    padding: 35px 0;
+
+    border-top: 1px solid rgba(41, 38, 34, 0.15);
+    border-bottom: 1px solid rgba(41, 38, 34, 0.15);
+}
+
+.highlight p {
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: clamp(30px, 5vw, 48px);
+
+    line-height: 1.25;
+
+    margin: 0;
+
+    max-width: 750px;
+}
+
+
+/* =========================
+   MEMORY
+========================= */
+
+.memory {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    min-height: 100vh;
+
+    background: #ebe6df;
+
+    opacity: 0;
+    transform: translateY(40px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+.memory.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.memory.reverse {
+    background: #f7f4ef;
+}
+
+.memory-image {
+    height: 100vh;
+
+    position: sticky;
+    top: 0;
+
+    overflow: hidden;
+}
+
+.memory-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    display: block;
+
+    transition: transform 1.2s ease;
+}
+
+.memory:hover .memory-image img {
+    transform: scale(1.03);
+}
+
+.memory-content {
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    padding: 90px clamp(35px, 7vw, 100px);
+}
+
+.memory-content .location {
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    margin-bottom: 20px;
+
+    opacity: 0.5;
+}
+
+.memory-content h2 {
+    font-size: clamp(38px, 5vw, 60px);
+
+    line-height: 1.1;
+
+    margin-bottom: 35px;
+}
+
+.memory-content p {
+    max-width: 520px;
+
+    margin-bottom: 18px;
+}
+
+
+/* =========================
+   CLOSING
+========================= */
+
+.closing {
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+
+    padding: 130px 25px;
+
+    background: #292622;
+
+    color: #f7f4ef;
+
+    opacity: 0;
+    transform: translateY(40px);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+.closing.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.closing h2 {
+    font-size: clamp(50px, 8vw, 90px);
+
+    line-height: 1;
+
+    margin-bottom: 50px;
+}
+
+.closing p {
+    max-width: 650px;
+
+    margin-bottom: 22px;
+
+    opacity: 0.85;
+}
+
+.final-message {
+    margin-top: 80px;
+
+    padding-top: 45px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.final-message h3 {
+    max-width: 750px;
+
+    font-size: clamp(32px, 5vw, 55px);
+
+    line-height: 1.2;
+
+    margin-top: 25px;
+
+    font-weight: 400;
+}
+
+.signature {
+    margin-top: 70px;
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 28px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    padding: 30px;
+
+    text-align: center;
+
+    background: #292622;
+
+    color: #f7f4ef;
+
+    font-size: 11px;
+
+    opacity: 0.8;
+}
+
+
+/* =========================
+   ANIMATION
+========================= */
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .hero {
+        min-height: 100vh;
+
+        background-position: center;
+    }
+
+    .hero h1 {
+        font-size: 70px;
+    }
+
+    .hero-text {
+        font-size: 14px;
+    }
+
+    .section {
+        padding: 100px 22px;
+    }
+
+    .section h2 {
+        margin-bottom: 35px;
+    }
+
+    .memory {
+        display: block;
+    }
+
+    .memory-image {
+        height: 65vh;
+
+        position: relative;
+    }
+
+    .memory-content {
+        padding: 80px 25px;
+    }
+
+    .memory-content h2 {
+        margin-bottom: 30px;
+    }
+
+    .closing {
+        padding: 100px 22px;
+    }
+
+    .final-message {
+        margin-top: 60px;
+    }
+
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+    p {
+        font-size: 14px;
+    }
+
+    .hero h1 {
+        font-size: 60px;
+    }
+
+    .small-title {
+        font-size: 10px;
+    }
+
+    .btn {
+        margin-top: 30px;
+    }
+
+}
